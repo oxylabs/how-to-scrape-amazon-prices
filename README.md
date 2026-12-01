@@ -86,7 +86,7 @@ In case the code doesn't work or your project is of bigger scale, please refer t
 
 ### Scraping with Oxylabs API
 
-Here's the process of scraping best-selling items, search results, and currently available deals from Amazon using Python and Oxylabs [E-Commerce Scraper API](https://oxylabs.io/products/scraper-api/ecommerce?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-amazon-prices&groupid=877) (a part of Web Scraper API). You can claim a **1-week free trial** by registering on the [dashboard](https://dashboard.oxylabs.io/).
+Here's the process of scraping best-selling items, search results, and currently available deals from Amazon using Python and Oxylabs [E-Commerce Scraper API](https://oxylabs.io/products/scraper-api/ecommerce?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-amazon-prices&groupid=877) (a part of Web Scraper API). To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
 
 For a detailed walkthrough with explanations and visuals, check our [blog post](https://oxylabs.io/blog/scraping-amazon-prices?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-amazon-prices&groupid=877).
 
