@@ -1,4 +1,4 @@
-[![Oxylabs promo code](https://github.com/oxylabs/how-to-scrape-amazon-prices/blob/main/11-How-to-scrape-Amazon-Prices.png)](https://oxylabs.io/products/scraper-api/ecommerce/amazon?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-amazon-prices&utm_campaign=banner&groupid=877)
+[![Oxylabs promo code](11-How-to-scrape-Amazon-Prices.png)](https://oxylabs.io/products/scraper-api/ecommerce/amazon?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-amazon-prices&utm_campaign=banner&groupid=877)
 
 <p align="left">
   <a href="https://oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-amazon-prices&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Get_Started-FF6B35?style=for-the-badge" alt="Get started"></a>
