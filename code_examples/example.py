@@ -1,85 +1,109 @@
-import requests
+import csv
+import os
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
 import pandas as pd
+import requests
 
-USERNAME = "USERNAME"
-PASSWORD = "PASSWORD"
+API_URL = "https://webapi.oxylabs.io/v1/scrape"
+HEADERS = {"Authorization": f"Bearer {os.environ['OXYLABS_WEB_API_KEY']}"}
+RETRY_STATUSES = {408, 429, 500, 502, 503, 504}
+HISTORY_FILE = Path("amazon_price_history.csv")
+FIELDS = ["scraped_at", "asin", "title", "price", "currency", "stock"]
 
 
-def parse_price_results(results):
+def scrape(endpoint: str, payload: dict, retries: int = 3) -> dict:
+    for attempt in range(retries + 1):
+        response = requests.post(
+            f"{API_URL}/{endpoint}",
+            headers=HEADERS,
+            json={**payload, "output": ["json"]},
+            timeout=180,
+        )
+        if response.status_code in RETRY_STATUSES and attempt < retries:
+            time.sleep(5 * 2**attempt)
+            continue
+        response.raise_for_status()
+        return response.json()["results"][0]["json"]
+
+
+def get_search_prices(query: str, domain: str = "com", pages: int = 1) -> list[dict]:
+    data = scrape("amazon/search", {"query": query, "domain": domain, "pages": pages})
     return [
         {
-            "price": result["price"],
-            "title": result["title"],
-            "currency": result["currency"],
+            "title": p.get("title"),
+            "asin": p.get("asin"),
+            "price": p.get("price"),
+            "currency": p.get("currency"),
+            "rating": p.get("rating"),
+            "url": p.get("url"),
         }
-        for result in results
+        for p in data.get("results", {}).get("organic", [])
     ]
 
 
-def get_best_seller_results(category_id):
-    payload = {
-        "source": "amazon_bestsellers",
-        "domain": "com",
-        "query": category_id,
-        "start_page": 1,
-        "parse": True,
-    }
-    response = requests.post(
-        "https://realtime.oxylabs.io/v1/queries",
-        auth=(USERNAME, PASSWORD),
-        json=payload,
+def get_product_price(asin: str, domain: str = "com") -> dict:
+    data = scrape(
+        "amazon/product",
+        {"query": asin, "domain": domain, "autoselect_variant": True},
     )
-    response.raise_for_status()
-    results = response.json()["results"][0]["content"]["results"]
-    return parse_price_results(results)
-
-
-def get_search_results(query):
-    payload = {
-        "source": "amazon_search",
-        "domain": "com",
-        "query": query,
-        "start_page": 1,
-        "parse": True,
+    return {
+        "asin": asin,
+        "title": data.get("title"),
+        "price": data.get("price"),
+        "currency": data.get("currency"),
+        "stock": data.get("stock"),
+        "rating": data.get("rating"),
     }
-    response = requests.post(
-        "https://realtime.oxylabs.io/v1/queries",
-        auth=(USERNAME, PASSWORD),
-        json=payload,
-    )
-    response.raise_for_status()
-    results = response.json()["results"][0]["content"]["results"]["organic"]
-    return parse_price_results(results)
 
 
-def get_deals_results(url):
-    payload = {
-        "source": "amazon",
-        "url": url,
-        "parse": True,
-    }
-    response = requests.post(
-        "https://realtime.oxylabs.io/v1/queries",
-        auth=(USERNAME, PASSWORD),
-        json=payload,
-    )
-    response.raise_for_status()
-    results = response.json()["results"][0]["content"]["results"]["organic"]
-    return parse_price_results(results)
+def get_seller_offers(asin: str, domain: str = "com") -> list[dict]:
+    data = scrape("amazon/pricing", {"query": asin, "domain": domain})
+    return [
+        {
+            "asin": asin,
+            "seller": o.get("seller"),
+            "price": o.get("price"),
+            "currency": o.get("currency"),
+            "condition": o.get("condition"),
+        }
+        for o in data.get("pricing", [])
+    ]
 
 
-dog_food_category_id = "2975359011"
+def last_known_prices() -> dict:
+    if not HISTORY_FILE.exists():
+        return {}
+    with HISTORY_FILE.open() as f:
+        return {row["asin"]: row["price"] for row in csv.DictReader(f)}
 
-best_seller_results = get_best_seller_results(dog_food_category_id)
-best_seller_df = pd.DataFrame(best_seller_results)
-best_seller_df.to_csv("best_seller.csv")
 
-search_results = get_search_results("couch")
-search_df = pd.DataFrame(search_results)
-search_df.to_csv("search.csv")
+def save_prices(rows: list[dict]) -> None:
+    previous = last_known_prices()
+    is_new = not HISTORY_FILE.exists()
+    with HISTORY_FILE.open("a", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
+        if is_new:
+            writer.writeheader()
+        for row in rows:
+            row["scraped_at"] = datetime.now(timezone.utc).isoformat()
+            old_price = previous.get(row["asin"])
+            if old_price and str(row["price"]) != old_price:
+                print(f"Price change for {row['asin']}: {old_price} -> {row['price']}")
+            writer.writerow(row)
 
-deal_url = "https://www.amazon.com/s?i=sporting&rh=n%3A3400371%2Cp_n_deal_type%3A23566064011&s=exact-aware-popularity-rank&pf_rd_i=10805321&pf_rd_m=ATVPDKIKX0DER&pf_rd_p=bf702ff1-4bf6-4c17-ab26-f4867bf293a9&pf_rd_r=ER3N9MGTCESZPZ0KRV8R&pf_rd_s=merchandised-search-3&pf_rd_t=101&ref=s9_acss_bw_cg_SODeals_3e1_w"
 
-deal_results = get_deals_results(deal_url)
-deal_df = pd.DataFrame(deal_results)
-deal_df.to_csv("deals.csv")
+if __name__ == "__main__":
+    # 1. Prices from search results
+    search_df = pd.DataFrame(get_search_prices("wireless earbuds"))
+    search_df.to_csv("amazon_search_prices.csv", index=False)
+
+    # 2. Track the current price of selected products
+    asins = ["B0935DN1BN", "B07FZ8S74R"]
+    save_prices([get_product_price(asin) for asin in asins])
+
+    # 3. Compare offers from multiple sellers
+    offers_df = pd.DataFrame(get_seller_offers("B07FZ8S74R"))
+    offers_df.to_csv("amazon_seller_offers.csv", index=False)
