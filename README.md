@@ -1,4 +1,4 @@
-[![Oxylabs promo code](https://github.com/oxylabs/how-to-scrape-amazon-prices/blob/main/11-How-to-scrape-Amazon-Prices.png)](https://oxylabs.io/products/scraper-api/ecommerce/amazon)
+[![Oxylabs promo code](https://github.com/oxylabs/how-to-scrape-amazon-prices/blob/main/11-How-to-scrape-Amazon-Prices.png)](https://oxylabs.io/products/scraper-api/ecommerce/amazon?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-amazon-prices&utm_campaign=banner&groupid=877)
 
 <p align="left">
   <a href="https://oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-amazon-prices&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Get_Started-FF6B35?style=for-the-badge" alt="Get started"></a>
@@ -31,7 +31,7 @@
 - [Learn more](#learn-more)
 - [Contact us](#contact-us)
 
-This repository shows you how to scrape Amazon prices with Python and [Oxylabs Web API](https://oxylabs.io/products/web-api). You'll send simple API requests and get back structured product data, including the current price, currency, stock availability, ratings and seller name, ready to save to CSV or your database.
+This repository shows you how to scrape Amazon prices with Python and [Oxylabs Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-amazon-prices&groupid=877). You'll send simple API requests and get back structured product data, including the current price, currency, stock availability, ratings and seller name, ready to save to CSV or your database.
 
 The Web API's dedicated Amazon scraper endpoints do the heavy lifting: they load the page, render JavaScript when needed and parse the HTML into clean JSON. You don't need to write selectors or maintain a parser when Amazon changes its page layout. You only decide which pricing data you need.
 
@@ -64,7 +64,7 @@ Oxylabs Web API has a generic `/scrape` endpoint that returns any web page as HT
 Each request returns the same response envelope. The parsed fields of a dedicated scraper are in `results[0].json` when you request `"output": ["json"]`.
 
 
-> **Disclaimer:** Web Scraper API is currently available to existing customers only — the documentation now lists it as *Web Scraper API (Classic)*. It is kept for customers who already use Web Scraper API. If you are new to Oxylabs, use [Web API](https://oxylabs.io/products/web-api) instead.
+> **Disclaimer:** Web Scraper API is currently available to existing customers only — the documentation now lists it as *Web Scraper API (Classic)*. It is kept for customers who already use Web Scraper API. If you are new to Oxylabs, use [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-amazon-prices&groupid=877) instead.
 
 
 ## Prerequisites
