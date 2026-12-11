@@ -1,4 +1,4 @@
-[![Oxylabs promo code](11-How-to-scrape-Amazon-Prices.png)](https://oxylabs.io/products/scraper-api/ecommerce/amazon?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-amazon-prices&utm_campaign=banner&groupid=877)
+[![Oxylabs promo code](11-How-to-scrape-Amazon-Prices.png)](https://oxylabs.io/products/web-api/scrape/ecommerce/amazon?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-amazon-prices&utm_campaign=banner&groupid=877)
 
 <p align="left">
   <a href="https://oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-amazon-prices&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Get_Started-FF6B35?style=for-the-badge" alt="Get started"></a>
@@ -447,12 +447,15 @@ python main.py
 
 ## Practical use cases
 
-- **Competitor price monitoring:** Track the prices of competing products and get notified when competitors drop prices or launch promotions.
-- **Repricing and dynamic pricing:** Feed current prices into your repricing rules to stay competitive in the Buy Box.
-- **Price history and trend analysis:** Build historical data to spot seasonal patterns, discount cycles and long-term price trends.
-- **Stock availability tracking:** Monitor which products go out of stock and when they come back.
-- **Multi-seller and MAP monitoring:** Compare offers from multiple sellers and check that resellers follow your pricing policies.
-- **Market and competitive intelligence:** Analyze prices across categories and marketplaces to understand your market position.
+
+| Use case | What you collect |
+| --- | --- |
+| Competitor price monitoring | Competing product prices, so a drop or a promotion is caught when it happens |
+| Repricing and dynamic pricing | Current prices to feed repricing rules that keep you competitive in the Buy Box |
+| Price history and trend analysis | A historical record, which is what seasonal patterns and discount cycles are read from |
+| Stock availability tracking | Which products go out of stock, and when they come back |
+| Multi-seller and MAP monitoring | Offers from several sellers on one listing, and whether resellers follow your pricing policy |
+| Market and competitive intelligence | Prices across categories and marketplaces, as a measure of market position |
 
 ## Why choose Oxylabs
 
